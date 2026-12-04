@@ -221,5 +221,45 @@ class BestWpmTests(unittest.TestCase):
             self.assertEqual(best_wpm(os.path.join(directory, "none.csv")), {})
 
 
+class LevelSummaryTests(unittest.TestCase):
+    def test_summarizes_levels(self):
+        import os
+        import tempfile
+
+        from typing_test import level_summary, log_result
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "history.csv")
+            log_result(path, "easy", 40.0, 98.0)
+            log_result(path, "easy", 55.5, 97.0)
+            log_result(path, "medium", 60.0, 96.0)
+            self.assertEqual(
+                level_summary(path),
+                {
+                    "easy": {
+                        "sessions": 2,
+                        "average_wpm": 47.8,
+                        "average_accuracy": 97.5,
+                        "best_wpm": 55.5,
+                    },
+                    "medium": {
+                        "sessions": 1,
+                        "average_wpm": 60.0,
+                        "average_accuracy": 96.0,
+                        "best_wpm": 60.0,
+                    },
+                },
+            )
+
+    def test_missing_file_returns_empty(self):
+        import os
+        import tempfile
+
+        from typing_test import level_summary
+
+        with tempfile.TemporaryDirectory() as directory:
+            self.assertEqual(level_summary(os.path.join(directory, "none.csv")), {})
+
+
 if __name__ == "__main__":
     unittest.main()

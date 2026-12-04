@@ -135,3 +135,26 @@ def best_wpm(path):
         if level not in bests or row["wpm"] > bests[level]:
             bests[level] = row["wpm"]
     return bests
+
+
+def level_summary(path):
+    """Summarize session counts, averages, and bests for each level."""
+    rows = history(path)
+    if not rows:
+        return {}
+    grouped = {}
+    for row in rows:
+        grouped.setdefault(row["level"], []).append(row)
+    summary = {}
+    for level, sessions in grouped.items():
+        summary[level] = {
+            "sessions": len(sessions),
+            "average_wpm": round(
+                sum(item["wpm"] for item in sessions) / len(sessions), 1
+            ),
+            "average_accuracy": round(
+                sum(item["accuracy"] for item in sessions) / len(sessions), 1
+            ),
+            "best_wpm": max(item["wpm"] for item in sessions),
+        }
+    return summary

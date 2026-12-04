@@ -20,6 +20,7 @@ python3 -c "from typing_test import clear_history; print(clear_history('history.
 - Personal bests persisted as JSON with record_best(path, level, wpm)
 - Session history logged to CSV with log_result(path, level, wpm, accuracy) and read with history(path)
 - Average speed with average_wpm(path, level=None)
+- Per-level summaries with level_summary(path)
 - Clear the history log with clear_history(path)
 
 ## Tests
